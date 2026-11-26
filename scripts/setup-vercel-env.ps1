@@ -14,10 +14,11 @@ function Read-Secret([string]$prompt) {
   $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)
   try { return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
 }
+function Invoke-Vercel { & "C:\Program Files\nodejs\npx.cmd" --yes vercel@67.0.0 @args }
 function Set-VercelEnv([string]$name, [string]$value) {
   if (-not $value) { Write-Host "  skipped $name (empty)" -ForegroundColor Yellow; return }
-  vercel env rm $name production --yes 2>$null | Out-Null
-  $value | vercel env add $name production | Out-Null
+  Invoke-Vercel env rm $name production --yes 2>$null | Out-Null
+  $value | Invoke-Vercel env add $name production | Out-Null
   Write-Host "  saved $name" -ForegroundColor Green
 }
 
