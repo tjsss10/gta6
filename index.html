@@ -3,55 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leonida Nights · GTA VI Fan Hub</title>
-<meta name="description" content="Unofficial GTA VI fan hub: official trailers, the six regions of Leonida, characters, a 100% tracker and every key date. Built by Tejas Gavhane.">
+<title>GTA VI Fan Hub · Trailers, Leonida Guide &amp; 100% Tracker</title>
+<meta name="description" content="Unofficial Grand Theft Auto VI fan hub: official trailers, the six regions of Leonida, characters, missions, GTA trivia and a 100% tracker. Built by Tejas Gavhane.">
 <meta name="theme-color" content="#07060c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Leonida Nights · GTA VI Fan Hub">
-<meta property="og:description" content="Trailers, regions, characters and a 100% tracker for Grand Theft Auto VI players.">
+<meta property="og:title" content="GTA VI Fan Hub">
+<meta property="og:description" content="Trailers, Leonida's six regions, missions, trivia and a 100% tracker for Grand Theft Auto VI players.">
 <meta property="og:image" content="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg">
-<meta property="og:url" content="https://tjsss10.github.io/leonida-nights/">
-<meta property="og:site_name" content="Leonida Nights">
+<meta property="og:url" content="https://tjsss10.github.io/gta6/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Tejas Gavhane">
-<link rel="canonical" href="https://tjsss10.github.io/leonida-nights/">
+<link rel="canonical" href="https://tjsss10.github.io/gta6/">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Leonida Nights">
+<meta name="apple-mobile-web-app-title" content="GTA VI Hub">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Leonida Nights","url":"https://tjsss10.github.io/leonida-nights/","description":"Unofficial GTA VI fan hub: official trailers, Leonida region guide, characters, 100% tracker and history.","creator":{"@type":"Person","name":"Tejas Gavhane","url":"https://github.com/tjsss10"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI","publisher":"Rockstar Games","gamePlatform":["PlayStation 5","Xbox Series X|S"],"datePublished":"2026-11-19"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"GTA VI Fan Hub","url":"https://tjsss10.github.io/gta6/","description":"Unofficial Grand Theft Auto VI fan hub: official trailers, Leonida region guide, characters, missions, trivia and a 100% tracker.","creator":{"@type":"Person","name":"Tejas Gavhane","url":"https://github.com/tjsss10"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI","publisher":"Rockstar Games","gamePlatform":["PlayStation 5","Xbox Series X|S"],"datePublished":"2026-11-19"}}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060c'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ff4f9a'%3ELN%3C/text%3E%3C/svg%3E">
+<script>
+document.documentElement.classList.add('js');
+try { if (sessionStorage.getItem('gta6-booted')) document.documentElement.classList.add('booted'); } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sacramento&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/game.css">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-bars"></div>
-  <div class="intro-mark"><span>Leonida</span> Nights</div>
+<!-- ============ TITLE SCREEN + LOADING SCREEN ============ -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Start screen">
+  <div class="boot-screen boot-title" id="bootTitle">
+    <div class="boot-art" aria-hidden="true">
+      <img class="on" src="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg" alt="">
+      <img src="https://i.ytimg.com/vi/VQRLujxTm3c/maxresdefault.jpg" alt="">
+      <img src="https://i.ytimg.com/vi/QdBZY2fkU-0/maxresdefault.jpg" alt="">
+    </div>
+    <div class="letterbox" aria-hidden="true"></div>
+    <div class="boot-center">
+      <span class="boot-kicker">Unofficial fan hub</span>
+      <p class="boot-name"><span>Grand Theft Auto</span><b>VI</b></p>
+      <button class="press" id="pressStart" type="button"><span class="press-desk">Press any key</span><span class="press-touch">Tap to start</span></button>
+    </div>
+    <div class="boot-foot"><span>Trailer frames © Rockstar Games</span><span>Fan site by Tejas Gavhane</span></div>
+  </div>
+  <div class="boot-screen boot-load" id="bootLoad" hidden>
+    <div class="boot-art single" aria-hidden="true"><img id="loadArt" src="https://i.ytimg.com/vi/VQRLujxTm3c/maxresdefault.jpg" alt=""></div>
+    <div class="load-shade" aria-hidden="true"></div>
+    <p class="load-tip" id="loadTip">Tip: Complete missions on this site to earn cash and raise your wanted level.</p>
+    <div class="load-spin" aria-live="polite"><span class="ring" aria-hidden="true"></span><span>Loading</span></div>
+    <div class="load-bar" aria-hidden="true"><i id="loadBar"></i></div>
+  </div>
 </div>
 
+<!-- ============ TOP BAR + HUD ============ -->
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
-    <a class="logo" href="#top" aria-label="Leonida Nights home"><span>Leonida</span> Nights</a>
+    <a class="logo" href="#top" aria-label="GTA VI fan hub home">GTA <span>VI</span> <small>Fan Hub</small></a>
     <nav class="desk-nav" aria-label="Sections">
-      <a href="#trailers">Trailers</a><a href="#map">Leonida</a><a href="#crew">Characters</a><a href="#tracker">100%</a><a href="#history">History</a><a href="#links">Official</a>
+      <a href="#trailers">Trailers</a><a href="#map">Leonida</a><a href="#crew">Characters</a><a href="#missions">Missions</a><a href="#quiz">Trivia</a><a href="#tracker">100%</a><a href="#history">History</a>
     </nav>
-    <button class="share-btn" id="shareTop" type="button" aria-label="Share this site">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span>Share</span>
-    </button>
+    <div class="hud-top">
+      <a class="cash" href="#missions" aria-label="Cash earned on this site"><span id="cash">$0</span></a>
+      <div class="hud-stars" id="hudStars" aria-label="Wanted level"></div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Sound effects on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="shareTop" type="button" aria-label="Share this site">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<!-- HERO: crossfading official trailer frames -->
+<!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
     <img class="hero-slide is-on" src="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg" alt="" fetchpriority="high">
@@ -67,11 +98,10 @@
     </div>
     <h1 class="hero-title">Welcome to<br><span class="big">Leonida</span></h1>
     <p class="hero-script">the wait is over</p>
-    <p class="hero-lede">Grand Theft Auto VI launched on 19 November 2026. Watch the official trailers, explore all six regions and track your progress to 100%.</p>
+    <p class="hero-lede">Grand Theft Auto VI launched on 19 November 2026. Watch the official trailers, explore all six regions, take on missions and track your progress to 100%.</p>
     <div class="hero-cta">
-      <a class="btn btn-hot" href="#trailers">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Watch trailers</a>
-      <a class="btn btn-glass" href="#tracker">Track my 100%</a>
+      <a class="btn btn-hot" href="#trailers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Watch trailers</a>
+      <a class="btn btn-glass" href="#missions">Start missions</a>
     </div>
     <dl class="hero-stats">
       <div><dt>Days in Leonida</dt><dd id="days">–</dd></div>
@@ -85,7 +115,7 @@
 
 <main id="main">
 
-<!-- TRAILERS -->
+<!-- ============ TRAILERS ============ -->
 <section class="sec" id="trailers">
   <div class="wrap">
     <div class="sec-head">
@@ -118,13 +148,13 @@
   </div>
 </section>
 
-<!-- REGIONS -->
+<!-- ============ REGIONS ============ -->
 <section class="sec" id="map">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Region guide</span>
       <h2>The state of <em>Leonida</em></h2>
-      <p>Rockstar's take on Florida, split into six regions. Pick one to see what it's known for.</p>
+      <p>Rockstar's take on Florida, split into six regions. Visit all six to pass the "Road Trip" mission.</p>
     </div>
     <div class="regions">
       <div class="region-tabs" role="tablist" aria-label="Regions" id="regionTabs"></div>
@@ -133,7 +163,7 @@
   </div>
 </section>
 
-<!-- CHARACTERS -->
+<!-- ============ CHARACTERS ============ -->
 <section class="sec" id="crew">
   <div class="wrap">
     <div class="sec-head">
@@ -142,7 +172,7 @@
       <p>Two leads, one plan, and a lot of bad luck.</p>
     </div>
     <div class="crew">
-      <article class="person" style="--tone:var(--hot)">
+      <article class="person tilt" style="--tone:var(--hot)">
         <img src="https://i.ytimg.com/vi/VQRLujxTm3c/maxresdefault.jpg" alt="" loading="lazy">
         <div class="person-body">
           <span class="kicker hot">Protagonist</span>
@@ -150,7 +180,7 @@
           <p>Fresh out of the Leonida Penitentiary and done doing things the hard way. She's the one with the plan, and the one with the most to lose.</p>
         </div>
       </article>
-      <article class="person" style="--tone:var(--sea)">
+      <article class="person tilt" style="--tone:var(--sea)">
         <img src="https://i.ytimg.com/vi/QdBZY2fkU-0/maxresdefault.jpg" alt="" loading="lazy">
         <div class="person-body">
           <span class="kicker sea">Protagonist</span>
@@ -166,13 +196,44 @@
   </div>
 </section>
 
-<!-- TRACKER -->
+<!-- ============ MISSIONS ============ -->
+<section class="sec" id="missions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Site missions</span>
+      <h2>Your <em>missions</em></h2>
+      <p>Finish all seven to max out your wanted level. Cash and progress save on this device.</p>
+    </div>
+    <div class="mission-wrap">
+      <div class="mission-sum">
+        <b id="mCount">0/7</b><span>Missions passed</span>
+        <div class="mbar"><i id="mBar"></i></div>
+        <p class="note" id="mNote">Pick any mission to start.</p>
+      </div>
+      <ol class="missions" id="missionList"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">GTA trivia</span>
+      <h2>Know your <em>GTA?</em></h2>
+      <p>Ten random questions from across the series. Score 8 or more to pass "Quiz Master".</p>
+    </div>
+    <div class="quiz" id="quizBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ TRACKER ============ -->
 <section class="sec" id="tracker">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Player tool</span>
       <h2>Road to <em>100%</em></h2>
-      <p>Tick off what you've done and watch your wanted level climb. Progress is saved on this device.</p>
+      <p>Tick off what you've done in the game and watch your wanted level climb. Progress is saved on this device.</p>
     </div>
     <div class="tracker">
       <div class="hud">
@@ -193,7 +254,7 @@
   </div>
 </section>
 
-<!-- HISTORY -->
+<!-- ============ HISTORY ============ -->
 <section class="sec" id="history">
   <div class="wrap">
     <div class="sec-head">
@@ -201,7 +262,6 @@
       <h2>From Vice City <em>to Leonida</em></h2>
       <p>Twenty-five years of Grand Theft Auto, then 1,080 days from the first GTA VI trailer to launch.</p>
     </div>
-
     <div class="eras" role="list">
       <article class="era" role="listitem"><span class="yr">1997</span><h4>Grand Theft Auto</h4><p>Top-down chaos across Liberty City, Vice City and San Andreas.</p></article>
       <article class="era" role="listitem"><span class="yr">2001</span><h4>GTA III</h4><p>The jump to 3D that defined open-world games.</p></article>
@@ -211,7 +271,6 @@
       <article class="era" role="listitem"><span class="yr">2013</span><h4>GTA V</h4><p>Three protagonists, Los Santos, and a decade of GTA Online.</p></article>
       <article class="era hot" role="listitem"><span class="yr">2026</span><h4>GTA VI</h4><p>Back to Vice City, with the whole state of Leonida around it.</p></article>
     </div>
-
     <ol class="timeline">
       <li><time>Feb 2022</time><div><span class="tag">Confirmed</span><h4>Rockstar confirms the next GTA is in development</h4><p>One short blog post, and the internet loses it.</p></div></li>
       <li><time>5 Dec 2023</time><div><span class="tag">Trailer</span><h4>Trailer 1 drops a day early</h4><p>A leak forces Rockstar's hand. Lucia, Jason, Vice City and a 2025 window.</p></div></li>
@@ -224,7 +283,7 @@
   </div>
 </section>
 
-<!-- OFFICIAL LINKS -->
+<!-- ============ OFFICIAL LINKS ============ -->
 <section class="sec" id="links">
   <div class="wrap">
     <div class="sec-head">
@@ -236,19 +295,15 @@
       <a class="link-card feat" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg" alt="" loading="lazy">
         <span><b>GTA VI official site</b><small>Screenshots, places and people of Leonida ↗</small></span></a>
-      <a class="link-card" href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noopener">
-        <span><b>Wallpapers &amp; artwork</b><small>Official downloads ↗</small></span></a>
-      <a class="link-card" href="https://www.rockstargames.com/newswire" target="_blank" rel="noopener">
-        <span><b>Rockstar Newswire</b><small>Patch notes, updates, events ↗</small></span></a>
-      <a class="link-card" href="https://support.rockstargames.com" target="_blank" rel="noopener">
-        <span><b>Rockstar Support</b><small>Account, saves and bugs ↗</small></span></a>
-      <a class="link-card" href="https://www.youtube.com/@RockstarGames" target="_blank" rel="noopener">
-        <span><b>Rockstar on YouTube</b><small>Every trailer in 4K ↗</small></span></a>
+      <a class="link-card" href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noopener"><span><b>Wallpapers &amp; artwork</b><small>Official downloads ↗</small></span></a>
+      <a class="link-card" href="https://www.rockstargames.com/newswire" target="_blank" rel="noopener"><span><b>Rockstar Newswire</b><small>Patch notes, updates, events ↗</small></span></a>
+      <a class="link-card" href="https://support.rockstargames.com" target="_blank" rel="noopener"><span><b>Rockstar Support</b><small>Account, saves and bugs ↗</small></span></a>
+      <a class="link-card" href="https://www.youtube.com/@RockstarGames" target="_blank" rel="noopener"><span><b>Rockstar on YouTube</b><small>Every trailer in 4K ↗</small></span></a>
     </div>
   </div>
 </section>
 
-<!-- CREATOR -->
+<!-- ============ CREATOR ============ -->
 <section class="sec" id="creator">
   <div class="wrap">
     <div class="creator">
@@ -256,11 +311,11 @@
       <div class="creator-body">
         <span class="kicker hot">Behind the site</span>
         <h2>Made by a <em>player</em></h2>
-        <p>Hi, I'm Tejas Gavhane, a developer and lifelong GTA fan. I built Leonida Nights as a fast, phone-first companion for people playing GTA VI: the trailers, the map, the story so far, and a way to track your progress, all in one link.</p>
+        <p>Hi, I'm Tejas Gavhane, a developer and lifelong GTA fan. I built this fan hub as a fast, phone-first companion for everyone playing Grand Theft Auto VI: the trailers, the map, the story so far, and a way to track your progress, all in one link.</p>
         <p>Hand-written HTML, CSS and JavaScript. No frameworks, no trackers, no ads.</p>
         <div class="creator-links">
           <a class="btn btn-glass sm" href="https://github.com/tjsss10" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn btn-glass sm" href="https://github.com/tjsss10/leonida-nights" target="_blank" rel="noopener">Source code ↗</a>
+          <a class="btn btn-glass sm" href="https://github.com/tjsss10/gta6" target="_blank" rel="noopener">Source code ↗</a>
         </div>
       </div>
     </div>
@@ -278,23 +333,31 @@
         <button class="btn btn-glass sm" id="copyLink" type="button">Copy link</button>
       </div>
     </div>
-    <p class="fine">* Take-Two Interactive's own estimates. Leonida Nights is an unofficial fan site and is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA VI and all related videos and images belong to their owners. Videos are embedded from Rockstar's official YouTube channel.</p>
+    <p class="fine">* Take-Two Interactive's own estimates. This is an unofficial fan site and is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA VI and all related videos and images belong to their owners. Videos are embedded from Rockstar's official YouTube channel.</p>
     <div class="credit">
       <span>Designed &amp; built by</span>
       <strong>Tejas Gavhane</strong>
-      <small>© <span id="yr">2026</span> · Leonida Nights</small>
+      <small>© <span id="yr">2026</span> · GTA VI Fan Hub</small>
     </div>
   </div>
 </footer>
 
-<!-- mobile bottom nav -->
 <nav class="tabbar" aria-label="Quick sections">
   <a href="#trailers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Trailers</a>
   <a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Leonida</a>
+  <a href="#missions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3"/></svg>Missions</a>
+  <a href="#quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14m0 3.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Trivia</a>
   <a href="#tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>100%</a>
-  <a href="#history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>History</a>
-  <a href="#links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 21 3m0 0h-6m6 0v6M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Official</a>
 </nav>
+
+<!-- mission passed banner -->
+<div class="passed" id="passed" aria-live="assertive">
+  <div class="passed-in">
+    <b>Mission passed</b>
+    <span id="passedName"></span>
+    <em id="passedCash"></em>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

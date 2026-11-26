@@ -1,4 +1,4 @@
-# Leonida Nights · GTA VI Fan Hub
+# GTA VI Fan Hub
 
 An unofficial, mobile-first fan site for Grand Theft Auto VI players: official trailers, a guide to Leonida's six regions, characters, a 100% progress tracker and the full history of the wait.
 
