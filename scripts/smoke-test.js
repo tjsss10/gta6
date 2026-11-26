@@ -91,24 +91,33 @@ function check(name, cond, extra) {
   r = await call('POST', 'auth/login', { email: email.toUpperCase(), password: pw });
   check('login works (case-insensitive email)', r.status === 200 && r.data.user.displayName === 'Lucia Fan', r.data);
 
+  let pw2 = pw;
   r = await call('POST', 'auth/forgot', { email: 'nobody@example.com' });
-  check('forgot for unknown email looks the same', r.status === 200 && !r.data.devLink, r.data);
-  r = await call('POST', 'auth/forgot', { email });
-  check('forgot creates a reset link', r.status === 200 && /\?reset=/.test(r.data.devLink || ''), r.data);
-  const token = (r.data.devLink || '').split('reset=')[1];
-  r = await call('GET', 'auth/reset?token=' + encodeURIComponent(token));
-  check('reset link is valid', r.status === 200, r.data);
-  r = await call('GET', 'auth/reset?token=bogus');
-  check('bogus reset link rejected', r.status === 400, r.data);
-  const pw2 = 'Leonida-Keys-99';
-  r = await call('POST', 'auth/reset', { token, password: pw2 });
-  check('password reset signs you in', r.status === 200 && r.data.user && !!cookie, r.data);
-  r = await call('POST', 'auth/reset', { token, password: 'another-one-1' });
-  check('reset link works only once', r.status === 400, r.data);
-  const keep = cookie;
-  r = await call('POST', 'auth/login', { email, password: pw }, { noCookie: true });
-  check('old password no longer works', r.status === 401, r.data);
-  cookie = keep;
+  if (r.status === 503) {
+    check('forgot says email is not switched on yet (no SMTP)', /switched on/.test(r.data.error || ''), r.data);
+  } else {
+    check('forgot for unknown email looks the same', r.status === 200 && !r.data.devLink, r.data);
+    r = await call('POST', 'auth/forgot', { email });
+    if (r.data.devLink) {
+      check('forgot creates a reset link', /\?reset=/.test(r.data.devLink), r.data);
+      const token = r.data.devLink.split('reset=')[1];
+      r = await call('GET', 'auth/reset?token=' + encodeURIComponent(token));
+      check('reset link is valid', r.status === 200, r.data);
+      r = await call('GET', 'auth/reset?token=bogus');
+      check('bogus reset link rejected', r.status === 400, r.data);
+      pw2 = 'Leonida-Keys-99';
+      r = await call('POST', 'auth/reset', { token, password: pw2 });
+      check('password reset signs you in', r.status === 200 && r.data.user && !!cookie, r.data);
+      r = await call('POST', 'auth/reset', { token, password: 'another-one-1' });
+      check('reset link works only once', r.status === 400, r.data);
+      const keep = cookie;
+      r = await call('POST', 'auth/login', { email, password: pw }, { noCookie: true });
+      check('old password no longer works', r.status === 401, r.data);
+      cookie = keep;
+    } else {
+      check('forgot accepted (email sent by SMTP)', r.status === 200, r.data);
+    }
+  }
 
   r = await call('POST', 'me/password', { current: 'nope', password: 'Grassrivers-1' });
   check('change password needs current password', r.status === 400, r.data);
