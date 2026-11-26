@@ -1,0 +1,13 @@
+{
+  "name": "Leonida Nights · GTA VI Fan Hub",
+  "short_name": "Leonida Nights",
+  "description": "Unofficial GTA VI fan hub: trailers, region guide, 100% tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07060c",
+  "theme_color": "#07060c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

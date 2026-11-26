@@ -5,6 +5,25 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- intro: once per session ---------- */
+  try {
+    if (sessionStorage.getItem('ln-intro')) document.documentElement.classList.add('no-intro');
+    sessionStorage.setItem('ln-intro', '1');
+  } catch (e) {}
+  var intro = document.getElementById('intro');
+  if (intro) setTimeout(function () { intro.remove(); }, 2000);
+
+  /* ---------- Vice City clock (Miami time) ---------- */
+  function tick() {
+    var now = new Date();
+    var t = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    var h = +now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }) % 24;
+    $('#vcTime').textContent = t;
+    $('#vcIcon').textContent = h >= 6 && h < 18 ? '☀' : '☾';
+  }
+  tick(); setInterval(tick, 30000);
+  $('#yr').textContent = new Date().getFullYear();
+
   /* ---------- toast ---------- */
   var toastEl = $('#toast'), toastT;
   function toast(msg) {
@@ -64,22 +83,22 @@
   var regions = [
     { k: 'vice', n: 'Vice City', t: 'The neon metropolis', img: 'rz1B4B2yBZY',
       d: "Art-deco hotels, beach clubs, yacht money and nightlife that never clocks off. Ground zero for Lucia and Jason's story.",
-      f: [['Vibe', 'Glamour & excess'], ['Known for', 'Beaches, clubs, yachts'], ['Get around', 'Supercars & speedboats']] },
+      f: [['Vibe', 'Glamour & excess'], ['Known for', 'Beaches, clubs, yachts']] },
     { k: 'keys', n: 'Leonida Keys', t: 'Island chain', img: 'QdBZY2fkU-0',
       d: "A string of islands joined by long bridges over turquoise water. Fishing towns, smugglers, and Jason's home turf.",
-      f: [['Vibe', 'Laid-back, shady'], ['Known for', 'Bridges, boats, smuggling'], ['Get around', 'Boats & coastal roads']] },
+      f: [['Vibe', 'Laid-back, shady'], ['Known for', 'Bridges, boats, smuggling']] },
     { k: 'grass', n: 'Grassrivers', t: 'The wetlands', img: 'VQRLujxTm3c',
       d: "Leonida's answer to the Everglades. Airboats, alligators and things people would rather stayed buried.",
-      f: [['Vibe', 'Wild & humid'], ['Known for', 'Airboats, gators'], ['Get around', 'Airboat']] },
+      f: [['Vibe', 'Wild & humid'], ['Known for', 'Airboats, gators']] },
     { k: 'gell', n: 'Port Gellhorn', t: 'Gulf coast port', img: 'QdBZY2fkU-0',
       d: 'A faded seaside town with an industrial port and plenty of people who stopped asking questions.',
-      f: [['Vibe', 'Rust & neon motels'], ['Known for', 'Docks, industry'], ['Get around', 'Trucks & side streets']] },
+      f: [['Vibe', 'Rust & neon motels'], ['Known for', 'Docks, industry']] },
     { k: 'ambro', n: 'Ambrosia', t: 'Sugar country', img: 'VQRLujxTm3c',
       d: 'Small-town Leonida built around a sugar refinery, biker clubs and long backroads.',
-      f: [['Vibe', 'Small town, big trouble'], ['Known for', 'Refinery, bikers'], ['Get around', 'Motorbikes']] },
+      f: [['Vibe', 'Small town, big trouble'], ['Known for', 'Refinery, bikers']] },
     { k: 'kalaga', n: 'Mount Kalaga', t: 'National park', img: 'rz1B4B2yBZY',
       d: 'Forests, trails and rivers in the north. The quietest place in the state, until you show up.',
-      f: [['Vibe', 'Remote & green'], ['Known for', 'Trails, wildlife'], ['Get around', 'Off-road']] }
+      f: [['Vibe', 'Remote & green'], ['Known for', 'Trails, wildlife']] }
   ];
   var tabs = $('#regionTabs'), card = $('#regionCard');
   regions.forEach(function (r, i) {
@@ -94,7 +113,7 @@
     var r = regions[i];
     $$('button', tabs).forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
     card.innerHTML =
-      '<div class="bg"><img src="https://i.ytimg.com/vi/' + r.img + '/maxresdefault.jpg" alt=""></div>' +
+      '<div class="bg"><img src="https://i.ytimg.com/vi/' + r.img + '/maxresdefault.jpg" alt="" style="object-position:' + ['50% 50%','30% 50%','50% 60%','80% 40%','20% 70%','90% 30%'][i] + ';transform:scale(' + (i > 2 ? 1.35 : 1.05) + ')"></div>' +
       '<div class="region-body"><div><span class="kicker hot">' + esc(r.t) + '</span><h3>' + esc(r.n) + '</h3><p>' + esc(r.d) + '</p></div>' +
       '<dl class="facts">' + r.f.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>';
   }

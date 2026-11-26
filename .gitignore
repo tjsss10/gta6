@@ -1,0 +1,4 @@
+# private notes that should not go on the public site
+EMAIL_TO_ROCKSTAR.md
+.DS_Store
+Thumbs.db

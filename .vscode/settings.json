@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "files.eol": "\n",
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.root": "/",
+  "files.exclude": { "**/.git": true }
+}

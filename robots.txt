@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tjsss10.github.io/leonida-nights/sitemap.xml

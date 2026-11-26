@@ -10,7 +10,18 @@
 <meta property="og:title" content="Leonida Nights · GTA VI Fan Hub">
 <meta property="og:description" content="Trailers, regions, characters and a 100% tracker for Grand Theft Auto VI players.">
 <meta property="og:image" content="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg">
+<meta property="og:url" content="https://tjsss10.github.io/leonida-nights/">
+<meta property="og:site_name" content="Leonida Nights">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Tejas Gavhane">
+<link rel="canonical" href="https://tjsss10.github.io/leonida-nights/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leonida Nights">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Leonida Nights","url":"https://tjsss10.github.io/leonida-nights/","description":"Unofficial GTA VI fan hub: official trailers, Leonida region guide, characters, 100% tracker and history.","creator":{"@type":"Person","name":"Tejas Gavhane","url":"https://github.com/tjsss10"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI","publisher":"Rockstar Games","gamePlatform":["PlayStation 5","Xbox Series X|S"],"datePublished":"2026-11-19"}}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060c'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ff4f9a'%3ELN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +32,11 @@
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-bars"></div>
+  <div class="intro-mark"><span>Leonida</span> Nights</div>
+</div>
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
@@ -45,7 +61,10 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <div class="live-pill"><span class="dot"></span> Out now · PS5 &amp; Xbox Series X|S</div>
+    <div class="pills">
+      <div class="live-pill"><span class="dot"></span> Out now · PS5 &amp; Xbox Series X|S</div>
+      <div class="live-pill clock" title="Local time in Miami, the real Vice City"><span id="vcIcon" aria-hidden="true">☾</span> Vice City <b id="vcTime">--:--</b></div>
+    </div>
     <h1 class="hero-title">Welcome to<br><span class="big">Leonida</span></h1>
     <p class="hero-script">the wait is over</p>
     <p class="hero-lede">Grand Theft Auto VI launched on 19 November 2026. Watch the official trailers, explore all six regions and track your progress to 100%.</p>
@@ -93,7 +112,7 @@
         <img src="https://i.ytimg.com/vi/rz1B4B2yBZY/mqdefault.jpg" alt="" loading="lazy"><span><b>Launch Trailer</b><small>Oct 2026</small></span></button>
       <button class="reel-item" role="listitem" type="button" data-id="VQRLujxTm3c" data-tag="Trailer 2 · 6 May 2025" data-title="Grand Theft Auto VI Trailer 2" data-desc="Lucia and Jason's story opens up, with the first long look at Leonida's regions and supporting cast.">
         <img src="https://i.ytimg.com/vi/VQRLujxTm3c/mqdefault.jpg" alt="" loading="lazy"><span><b>Trailer 2</b><small>May 2025</small></span></button>
-      <button class="reel-item" role="listitem" type="button" data-id="QdBZY2fkU-0" data-tag="Trailer 1 · 5 Dec 2023" data-title="Grand Theft Auto VI Trailer 1" data-desc="The reveal. Released a day early after a leak, it became the most-watched non-music video debut on YouTube.">
+      <button class="reel-item" role="listitem" type="button" data-id="QdBZY2fkU-0" data-tag="Trailer 1 · 5 Dec 2023" data-title="Grand Theft Auto VI Trailer 1" data-desc="The reveal. Released a day early after a leak, it broke YouTube's record for the most views of a non-music video in its first 24 hours.">
         <img src="https://i.ytimg.com/vi/QdBZY2fkU-0/mqdefault.jpg" alt="" loading="lazy"><span><b>Trailer 1</b><small>Dec 2023</small></span></button>
     </div>
   </div>
@@ -180,7 +199,7 @@
     <div class="sec-head">
       <span class="kicker">History</span>
       <h2>From Vice City <em>to Leonida</em></h2>
-      <p>Twenty-five years of Grand Theft Auto, then 1,083 days from the first GTA VI trailer to launch.</p>
+      <p>Twenty-five years of Grand Theft Auto, then 1,080 days from the first GTA VI trailer to launch.</p>
     </div>
 
     <div class="eras" role="list">
@@ -229,6 +248,25 @@
   </div>
 </section>
 
+<!-- CREATOR -->
+<section class="sec" id="creator">
+  <div class="wrap">
+    <div class="creator">
+      <div class="creator-mono" aria-hidden="true">TG</div>
+      <div class="creator-body">
+        <span class="kicker hot">Behind the site</span>
+        <h2>Made by a <em>player</em></h2>
+        <p>Hi, I'm Tejas Gavhane, a developer and lifelong GTA fan. I built Leonida Nights as a fast, phone-first companion for people playing GTA VI: the trailers, the map, the story so far, and a way to track your progress, all in one link.</p>
+        <p>Hand-written HTML, CSS and JavaScript. No frameworks, no trackers, no ads.</p>
+        <div class="creator-links">
+          <a class="btn btn-glass sm" href="https://github.com/tjsss10" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-glass sm" href="https://github.com/tjsss10/leonida-nights" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -244,6 +282,7 @@
     <div class="credit">
       <span>Designed &amp; built by</span>
       <strong>Tejas Gavhane</strong>
+      <small>© <span id="yr">2026</span> · Leonida Nights</small>
     </div>
   </div>
 </footer>
