@@ -1,0 +1,8 @@
+.env
+.env.*
+EMAIL_TO_ROCKSTAR.md
+server.js
+scripts/
+.vscode/
+node_modules/
+README.md

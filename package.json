@@ -1,0 +1,19 @@
+{
+  "name": "gta6-fan-hub",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Unofficial GTA VI fan hub with player accounts. Built by Tejas Gavhane.",
+  "author": "Tejas Gavhane",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node server.js",
+    "test:api": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "mysql2": "3.11.3",
+    "nodemailer": "6.9.15"
+  }
+}

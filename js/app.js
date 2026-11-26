@@ -12,7 +12,10 @@
   var KEY = 'gta6-hub';
   var S = { cash: 0, m: {}, regions: [], sound: true, quizBest: 0 };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) for (var k in saved) S[k] = saved[k]; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save(quiet) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!quiet) document.dispatchEvent(new Event('gta6:changed'));
+  }
 
   /* ================= sound (synthesised, no game audio) ================= */
   var AC = null;
@@ -157,6 +160,7 @@
 
   /* ================= missions ================= */
   var missions = [
+    { id: 'join', n: 'New Identity', d: 'Get your Leonida license: create a free account.', pay: 2500, go: '#account' },
     { id: 'watch', n: 'The Reveal', d: 'Play any official trailer.', pay: 1000, go: '#trailers' },
     { id: 'roadtrip', n: 'Road Trip', d: 'Visit all six regions of Leonida.', pay: 2500, go: '#map' },
     { id: 'crew', n: 'Meet the Crew', d: 'Find Lucia and Jason.', pay: 500, go: '#crew' },
@@ -192,7 +196,12 @@
     hudStars.classList.remove('flash'); void hudStars.offsetWidth; hudStars.classList.add('flash');
     setTimeout(function () { showing = false; passedEl.classList.remove('show'); showNext(); }, 3300);
   }
+  function celebrate(id) {
+    var m = missions.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    queue.push(m); showNext();
+  }
   function complete(id) {
+    if (id === 'join') return; // only the server can award this one
     if (S.m[id]) return;
     var m = missions.filter(function (x) { return x.id === id; })[0]; if (!m) return;
     S.m[id] = true; addCash(m.pay); paintMissions();
@@ -203,7 +212,7 @@
   /* ================= game-style hover + click effects ================= */
   if (finePointer) {
     document.addEventListener('pointerover', function (e) {
-      var t = e.target.closest('.btn, .reel-item, .region-tabs button, .q-opt, .desk-nav a, .link-card, .icon-btn');
+      var t = e.target.closest('.btn, .reel-item, .region-tabs button, .q-opt, .desk-nav a, .link-card, .icon-btn, .ph-btn, .app-tile, .opt, .chip-tab');
       if (t && !t.contains(e.relatedTarget)) sfx.tick();
       var c = e.target.closest('.reel-item, .link-card, .person, .region-card, .era, .mission');
       if (c && !c.contains(e.relatedTarget) && !reduce) {
@@ -278,8 +287,9 @@
     b.addEventListener('click', function () { showRegion(i, true); });
     tabs.appendChild(b);
   });
+  var curRegion = 0;
   function showRegion(i, byUser) {
-    var r = regions[i];
+    var r = regions[i]; curRegion = i;
     if (byUser) {
       sfx.select();
       if (S.regions.indexOf(r.k) < 0) { S.regions.push(r.k); save(); }
@@ -389,6 +399,7 @@
     if (fromUser && done.length >= 5) complete('wanted');
     lastLvl = lvl;
     try { localStorage.setItem(TKEY, JSON.stringify(done)); } catch (e) {}
+    if (fromUser) document.dispatchEvent(new Event('gta6:changed'));
   }
   list.addEventListener('change', function () { update(true); });
   var rc = $('#resetConfirm');
@@ -414,6 +425,33 @@
   $('#shareTop').addEventListener('click', share);
   $('#shareFoot').addEventListener('click', share);
   $('#copyLink').addEventListener('click', copy);
+
+  /* ================= bridge for the account layer (js/account.js) ================= */
+  window.GTA6 = {
+    sfx: sfx,
+    toast: toast,
+    money: money,
+    celebrate: celebrate,
+    starSvg: starSvg,
+    state: function () {
+      return { cash: S.cash, progress: { m: Object.assign({}, S.m), regions: S.regions.slice(), tracker: done.slice(), quizBest: S.quizBest || 0 } };
+    },
+    apply: function (remote) {
+      var p = remote.progress || {};
+      S.cash = Number(remote.cash) || 0;
+      S.m = Object.assign({}, p.m || {});
+      S.regions = (p.regions || []).slice();
+      S.quizBest = p.quizBest || 0;
+      save(true); paintCash(); paintMissions(); showRegion(curRegion, false);
+      var t = p.tracker || [];
+      items.forEach(function (_, i) { $('#c' + i).checked = t.indexOf(i) > -1; });
+      update(false);
+      if ($('#qGo')) quizIntro();
+    },
+    resetLocal: function () {
+      try { localStorage.removeItem(KEY); localStorage.removeItem(TKEY); } catch (e) {}
+    }
+  };
 
   /* ================= scroll: active nav, section missions, reveal ================= */
   var navLinks = $$('.desk-nav a, .tabbar a');
